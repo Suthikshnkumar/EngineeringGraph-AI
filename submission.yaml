@@ -1,0 +1,12 @@
+name: engineeringgraph-ai
+model_api: google-cloud/claude-opus-5-5
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  EG_MODE: "full"
+  EG_MAX_TURNS: "200"
+  EG_MAX_OUTPUT_TOKENS: "16000"
+  EG_CONTEXT_CHARS: "220000"
+  EG_FINAL_RESERVE_SEC: "420"
